@@ -6,6 +6,7 @@ essentials=(
     "ark" # Archive manager for Dolphin
     "bat" # cat on steroids
     "bluez" # Bluetooth
+    "bootvine" # Cool startup screen
     "brave-origin-bin" # W browser
     "btrfs-assistant" # BTRFS management
     "btop" # Resource monitor

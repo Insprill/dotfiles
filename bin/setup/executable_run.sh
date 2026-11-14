@@ -23,6 +23,7 @@ steps=(
     14-disable-ufw
     16-delete-unnecessary-folders
     17-apply-gtk-theme
+    18-setup-bootvine
     21-mkinitcpio-hooks
     22-mkinitcpio-modules-decompress
     80-services-to-sockets
