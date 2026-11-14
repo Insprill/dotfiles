@@ -1,5 +1,5 @@
 hl.window_rule({ match = { title = "^(Starting Unity...)$" }, float = true })
-hl.window_rule({ match = { class = "^(unityhub)$" }, float = true })
+hl.window_rule({ match = { class = "^unity\\s?hub(\\.exe)?$" }, float = true })
 
 -- Unity 2019 compiling/importing popups
 hl.window_rule({
