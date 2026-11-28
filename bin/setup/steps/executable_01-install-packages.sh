@@ -22,6 +22,7 @@ essentials=(
     "fastfetch" # New neofetch
     "ffmpegthumbs" # Video thumbnails for Dolphin
     "fish" # Shell
+    "ghostty" # Backup terminal
     "git"
     "git-lfs"
     "gnome-keyring" # Keyring
@@ -42,7 +43,6 @@ essentials=(
     "jq" # Json processing
     "kde-cli-tools" # Tools for Dolphin (e.g. setting file type associations)
     "kdegraphics-thumbnailers" # Image thumbnails for Dolphin
-    "kitty" # Backup terminal
     "kvantum" # QT6 theme picker
     "kvantum-theme-catppuccin-git" # Catppuccin QT theme
     "kwallet-pam" # Unlock wallet

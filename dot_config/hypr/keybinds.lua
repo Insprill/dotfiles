@@ -14,7 +14,7 @@ hl.bind("SUPER + PERIOD", hl.dsp.exec_cmd(nipc .. "panel-toggle launcher /emo"),
 hl.bind("SUPER + P", hl.dsp.exec_cmd("hyprpicker -a"), { description = "Color Picker" })
 hl.bind("Print", hl.dsp.exec_cmd("omasnap"), { description = "Take Screenshot" })
 hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | tesseract - - -l eng | wl-copy"), { description = "Select a region to OCR" })
-hl.bind("SUPER + ALT + SHIFT + T", hl.dsp.exec_cmd("kitty"), { description = "Open Backup Terminal" })
+hl.bind("SUPER + ALT + SHIFT + T", hl.dsp.exec_cmd("ghostty"), { description = "Open Backup Terminal" })
 
 -- General
 hl.bind("SUPER + SPACE", hl.dsp.window.float(), { description = "Toggle Float" })
