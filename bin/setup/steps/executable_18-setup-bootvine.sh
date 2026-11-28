@@ -1,11 +1,9 @@
 #!/bin/bash
 
-if ! bootvine install; then
-    echo "Warning: Failed to enable userspace bootvine!"
-    exit 0
+# The package already ships the units and mkinitcpio hook, `bootvine install` would overwrite them
+echo "Enabling bootvine"
+if ! sudo systemctl enable bootvine.service bootvine-shutdown.service; then
+    echo "Warning: Failed to enable bootvine!"
 fi
 
-if ! bootvine install --initrd mkinitcpio; then
-    echo "Warning: Failed to enable system bootvine!"
-    exit 0
-fi
+exit 0
