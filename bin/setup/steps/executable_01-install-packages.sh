@@ -94,6 +94,7 @@ essentials=(
     "7zip" # 7z
 )
 amdgpu=( # https://wiki.archlinux.org/title/AMDGPU
+    "amdtop" # GPU resource monitor
     "mesa"
     "lib32-mesa"
     "mesa-utils"
@@ -149,6 +150,7 @@ nvidia_modern=( # https://wiki.archlinux.org/title/NVIDIA
     "opencl-nvidia"
     "lib32-opencl-nvidia"
     "libva-nvidia-driver" # VA-API
+    "nvitop" # GPU resource monitor
 )
 nvidia_legacy=( # https://wiki.archlinux.org/title/NVIDIA
     "nvidia-580xx-dkms"
@@ -157,6 +159,7 @@ nvidia_legacy=( # https://wiki.archlinux.org/title/NVIDIA
     "opencl-nvidia-580xx"
     "lib32-opencl-nvidia-580xx"
     "libva-nvidia-driver" # VA-API
+    "nvitop" # GPU resource monitor
 )
 ime=(
     "fcitx5"
