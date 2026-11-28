@@ -1,8 +1,11 @@
 #!/bin/bash
 
-# Set the system clock to local time instead of UTC.
-# This fixes time issues when dual booting Windows, since
-# it always expects sys time to be local.
-if ! timedatectl set-local-rtc 1 --adjust-system-clock; then
-    echo "Error: Failed to set system clock to local time! If you're dual booting windows, expect time issues!"
+# Windows is set to use UTC in init.reg, so the hardware clock should be UTC.
+# This reverts older versions of this script, which set it to local time.
+if [[ "$(timedatectl show -p LocalRTC --value)" == "yes" ]]; then
+    echo "Setting hardware clock to UTC"
+    if ! timedatectl set-local-rtc 0; then
+        echo "Error: Failed to set hardware clock to UTC!"
+        exit 1
+    fi
 fi
