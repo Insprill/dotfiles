@@ -57,10 +57,14 @@ IFS="|"
 for step in "${steps[@]}"; do
     if [[ "${IFS}${steps_to_skip[*]}${IFS}" =~ "${IFS}${curr_step}${IFS}" ]]; then
         echo "[$curr_step/$total_steps] Skipping $(step_name "$step")..." >&2
+    elif "$dry_run" && [[ "$step" != "01-install-packages" ]]; then # Only the install step supports dry runs
+        echo "[$curr_step/$total_steps] [DRY RUN] Would execute $(step_name "$step")" >&2
     else
         echo "[$curr_step/$total_steps] Executing $(step_name "$step")..." >&2
-        if ! bash "$step.sh" $dry_run; then
-            echo "[$curr_step/$total_steps] ERROR: $step failed with exit code $?" >&2
+        bash "$step.sh" "$dry_run"
+        exit_code=$?
+        if (( exit_code != 0 )); then
+            echo "[$curr_step/$total_steps] ERROR: $step failed with exit code $exit_code" >&2
             exit 1
         fi
     fi
