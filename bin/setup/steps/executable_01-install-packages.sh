@@ -2,7 +2,6 @@
 
 essentials=(
     "alacritty" # Primary terminal
-    "amd-ucode" # AMD CPU microcode
     "ark" # Archive manager for Dolphin
     "bat" # cat on steroids
     "bluez" # Bluetooth
@@ -13,6 +12,7 @@ essentials=(
     "capitaine-cursors" # Cursor
     "chezmoi" # Dotfile management
     "compsize" # View BTRFS compression ratios
+    "ddcutil" # Monitor brightness controls
     "devtools" # Required to edit package files with paru
     "dex" # Autostart desktop files
     "dolphin" # File browser
@@ -20,6 +20,7 @@ essentials=(
     "dust" # du on crack
     "eza" # ls on crack
     "fastfetch" # New neofetch
+    "fd" # find on crack
     "ffmpegthumbs" # Video thumbnails for Dolphin
     "fish" # Shell
     "ghostty" # Backup terminal
@@ -37,7 +38,6 @@ essentials=(
     "hyprsunset" # Blue light filter
     "grim" # Screenshot util, gets region from slurp (used for ocr)
     "icoutils" # Creating desktop files for Wine applications
-    "intel-ucode" # Intel CPU microcode
     "iotop" # Disk monitor
     "jdsimpleautostart" # Easily edit autostart applications
     "jq" # Json processing
@@ -51,7 +51,6 @@ essentials=(
     "libva-utils" # VA-API debugging
     "localsend" # Epic file sharing between devices
     "monique" # Hyprland monitor settings
-    "mkinitcpio" # Must be before the kernel
     "mpv" # Video player
     "neovim" # Editor
     "neovide" # Editor but Rust
@@ -62,7 +61,7 @@ essentials=(
     "nvtop" # GPU resource monitor (works with AMD, Intel, and Nvidia)
     "nwg-look" # GTK theme picker
     "okular" # PDF viewer/editor
-    "omasnap" # GOATed screenshot tool
+    "omasnap-bin" # GOATed screenshot tool
     "paccache-hook" # Remove cached versions of old/uninstalled packages
     "pacseek" # Util for looking up packages
     "paru" # AUR helper
@@ -78,12 +77,14 @@ essentials=(
     "starship" # Shell prompt
     "tesseract" # OCR
     "tesseract-data-eng" # OCR data
+    "tree-sitter-cli" # Required for Neovim's treesitter
     "ttf-jetbrains-mono-nerd" # Fonts
     "ttf-nerd-fonts-symbols"
     "ttf-nerd-fonts-symbols-mono"
     "vulkan-tools"
     "wl-clipboard" # xclip but wayland
     "xorg-xeyes" # Useful for debugging XWayland issues
+    "xorg-xrandr" # Setting the primary monitor for XWayland
     "xdg-desktop-portal-hyprland"
     "xdg-desktop-portal-gtk"
     "yarn" # Installing Neovim plugins
@@ -103,16 +104,17 @@ amdgpu=( # https://wiki.archlinux.org/title/AMDGPU
     "lib32-vulkan-radeon"
 )
 development=(
-    "base-devel"
     "docker"
     "docker-buildx"
     "docker-compose"
     "dotnet-sdk" # C#
     "github-cli" # Easy way to login to GitHub with Git
     "inotify-tools" # Speeds up file watching in Neovim
+    "jdk21-graalvm-ee-bin" # Java, required for Neovim's Java LSP
     "jetbrains-toolbox" # IntelliJ/Rider/CLion/Feet
     "lazygit" # Epic git TUI
     "posting" # Terminal API client
+    "powershell-bin" # Required for Neovim's PowerShell LSP
     "rustup" # RUUUUST
     "tokei" # Epic line counts
     "visual-studio-code-bin" # Notepad+++
@@ -139,6 +141,7 @@ intelgpu=(
     "vulkan-intel"
     "lib32-vulkan-intel"
     "intel-gpu-tools"
+    "intel-media-driver" # VA-API
 )
 nvidia_modern=( # https://wiki.archlinux.org/title/NVIDIA
     "nvidia-open-dkms"
@@ -146,6 +149,7 @@ nvidia_modern=( # https://wiki.archlinux.org/title/NVIDIA
     "lib32-nvidia-utils"
     "opencl-nvidia"
     "lib32-opencl-nvidia"
+    "libva-nvidia-driver" # VA-API
 )
 nvidia_legacy=( # https://wiki.archlinux.org/title/NVIDIA
     "nvidia-580xx-dkms"
@@ -153,6 +157,7 @@ nvidia_legacy=( # https://wiki.archlinux.org/title/NVIDIA
     "lib32-nvidia-580xx-utils"
     "opencl-nvidia-580xx"
     "lib32-opencl-nvidia-580xx"
+    "libva-nvidia-driver" # VA-API
 )
 ime=(
     "fcitx5"
@@ -162,6 +167,7 @@ ime=(
     "fcitx5-mozc" # Google's Japanese IME
 )
 insprill=( # Stuff I use that I doubt anyone else cares about
+    "easyeffects" # Microphone effects
     "feishin"
     "electronmail-bin"
     "unityhub"
