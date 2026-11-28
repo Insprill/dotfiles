@@ -1,7 +1,16 @@
 #!/bin/bash
 
 repo_name="Tela-icon-theme"
-git clone https://github.com/vinceliuice/$repo_name
+repo_commit="a1fffc5bfab716bd022dd228ee96fe3965cdb33d" # Commit the patch was made against
+
+tmp_dir=$(mktemp -d)
+trap 'rm -rf "$tmp_dir"' EXIT
+cd "$tmp_dir" || exit 1
+
+if ! git clone https://github.com/vinceliuice/$repo_name || ! git -C $repo_name checkout -q $repo_commit; then
+    echo "Error: Failed to clone icon theme!"
+    exit 1
+fi
 
 read -r -d '' PATCH << 'EOF'
 diff --git a/install.sh b/install.sh
@@ -51,11 +60,13 @@ index ac4ef7bd..f76eafc3 100755
 -        sed -i '/\id="bottom_layer"/s/#44475a/#bd93f9/' "${THEME_DIR}/16/places/"folder*.svg
 +        sed -i '/\id="bottom_layer"/s/#44475a/#cba6f7/' "${THEME_DIR}/16/places/"folder*.svg
          sed -i '/\id="bottom_layer"/s/ opacity="0.5"//' "${THEME_DIR}/16/places/"folder*.svg
-         sed -i "s/color:#ffffff/color:#f8f8f2/g" "${THEME_DIR}/scalable/places/"default-*.svg
+-        sed -i "s/color:#ffffff/color:#f8f8f2/g" "${THEME_DIR}/scalable/places/"default-*.svg
++        sed -i "s/color:#ffffff/color:#cdd6f4/g" "${THEME_DIR}/scalable/places/"default-*.svg
 -        sed -i "s/${theme_color}/#dd86e0/g" "${THEME_DIR}/scalable/places/"default-user-desktop.svg
 +        sed -i "s/${theme_color}/#cba6f7/g" "${THEME_DIR}/scalable/places/"default-user-desktop.svg
          sed -i '/\id="highlight"/s/opacity=".25"/opacity="0"/' "${THEME_DIR}/scalable/places/"default-user-desktop.svg
-         sed -i "s/#5294e2/#bd93f9/g" "${THEME_DIR}/scalable/devices/"*.svg "${THEME_DIR}/32/devices/"*.svg
+-        sed -i "s/#5294e2/#bd93f9/g" "${THEME_DIR}/scalable/devices/"*.svg "${THEME_DIR}/32/devices/"*.svg
++        sed -i "s/#5294e2/#cba6f7/g" "${THEME_DIR}/scalable/devices/"*.svg "${THEME_DIR}/32/devices/"*.svg
        elif [[ "$1" == "grey" ]]; then
 @@ -252,8 +252,8 @@ install_theme() {
      if [[ "$1" != "standard" ]]; then
@@ -64,7 +75,7 @@ index ac4ef7bd..f76eafc3 100755
 -      if [[ "$1" == "dracula" ]]; then
 -        sed -i '/\id="bottom_layer"/s/currentColor/#bd93f9/' "${THEME_DIR}/16/places/"folder*.svg
 +      if [[ "$1" == "catppuccin" ]]; then
-+        sed -i '/\id="bottom_layer"/s/currentColor/#cba5f7/' "${THEME_DIR}/16/places/"folder*.svg
++        sed -i '/\id="bottom_layer"/s/currentColor/#cba6f7/' "${THEME_DIR}/16/places/"folder*.svg
          sed -i '/\id="bottom_layer"/s/ opacity="0.5"//' "${THEME_DIR}/16/places/"folder*.svg
        fi
      fi
@@ -82,24 +93,17 @@ EOF
 
 if ! echo "$PATCH" | git apply -v --directory=$repo_name; then
     echo "Error: Failed to apply catppuccin installer patch!"
-    rm -rf $repo_name
     exit 1
 fi
 
 if ! $repo_name/install.sh -c catppuccin; then
     echo "Error: Failed to install icon theme!"
-    rm -rf $repo_name
     exit 1
 fi
 
 if ! sudo $repo_name/install.sh -c catppuccin; then
     echo "Error: Failed to install icon theme as root!"
-    rm -rf $repo_name
     exit 1
-fi
-
-if ! rm -rf $repo_name; then
-    echo "Warn: Failed to remove icon them directory '$repo_name'. You'll have to remove this yourself."
 fi
 
 exit 0

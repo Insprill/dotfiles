@@ -2,8 +2,13 @@
 
 echo "Setting GTK theme"
 CLONE_DIR="colloid-gtk"
+CLONE_COMMIT="fe11342f37f124f1b29d44cf33e9a06053f4bba2" # Commit the patch was made against
 
-if ! git clone https://github.com/vinceliuice/Colloid-gtk-theme $CLONE_DIR; then
+tmp_dir=$(mktemp -d)
+trap 'rm -rf "$tmp_dir"' EXIT
+cd "$tmp_dir" || exit 1
+
+if ! git clone https://github.com/vinceliuice/Colloid-gtk-theme $CLONE_DIR || ! git -C $CLONE_DIR checkout -q $CLONE_COMMIT; then
     echo "Error: Failed to clone GTK theme!"
     exit 1
 fi
@@ -205,17 +210,10 @@ index aa96c296..70d46183 100644
          ;;
      esac
    else
-@@ -351,12 +351,19 @@ make_gtkrc() {
+@@ -351,12 +351,12 @@ make_gtkrc() {
          titlebar_dark='#272e33'
          ;;
        -Catppuccin)
-+        background_light='#e6e9ef'
-+        background_dark='#181825'
-+        background_darker='#11111b'
-+        background_alt='#313244'
-+        titlebar_light='#eff1f5'
-+        titlebar_dark='#1e1e2e'
-+
          background_light='#eff1f5'
 -        background_dark='#292c3c'
 -        background_darker='#303446'
@@ -402,7 +400,6 @@ EOF
 
 if ! echo "$PATCH" | git apply -v --directory=$CLONE_DIR; then
     echo "Error: Failed to apply catppuccin installer patch!"
-    rm -rf $CLONE_DIR
     exit 1
 fi
 
@@ -438,12 +435,6 @@ fi
 if ! sudo $CLONE_DIR/install.sh -l fixed -t purple -c dark -s compact --tweaks catppuccin; then
     echo "Error: Failed to install GTK theme as root!"
     exit 1
-fi
-
-# CLEANUP
-
-if ! rm -rf $CLONE_DIR; then
-    echo "Warn: Failed to delete GTK theme repo at '$(pwd)/$CLONE_DIR'! You'll have to manually delete it."
 fi
 
 if ! nwg-look -a; then
