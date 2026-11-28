@@ -4,6 +4,7 @@ set -U fish_greeting
 alias lg="lazygit"
 alias ls="eza --icons --hyperlink auto"
 alias rg="rg -uuS"
+alias fd="fd -H"
 alias pacdiff="sudo env DIFFPROG='nvim -d' pacdiff"
 alias yeet="git push --force-with-lease"
 alias shipit="git push"
