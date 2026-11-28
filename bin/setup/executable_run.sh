@@ -27,6 +27,7 @@ steps=(
     21-mkinitcpio-hooks
     22-mkinitcpio-modules-decompress
     80-services-to-sockets
+    81-enable-services
     90-adjust-sys-clock
     97-update-limine
     98-rebuild-initramfs
