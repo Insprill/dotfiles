@@ -37,7 +37,6 @@ essentials=(
     "hyprshutdown" # Graceful shutdown
     "hyprsunset" # Blue light filter
     "grim" # Screenshot util, gets region from slurp (used for ocr)
-    "icoutils" # Creating desktop files for Wine applications
     "iotop" # Disk monitor
     "jdsimpleautostart" # Easily edit autostart applications
     "jq" # Json processing
