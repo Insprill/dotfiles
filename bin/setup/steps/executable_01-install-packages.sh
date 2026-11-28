@@ -195,6 +195,8 @@ check_install_method() {
     fi
 }
 
+failed_packages=()
+
 install_packages() {
     for pkg in "$@"; do
         install_method=$(check_install_method "$pkg")
@@ -206,9 +208,9 @@ install_packages() {
                 echo "Already installed! Skipping."
             else
                 if [ "$install_method" = "pacman" ]; then
-                    sudo pacman --noconfirm -S "$pkg"
+                    sudo pacman --noconfirm -S "$pkg" || failed_packages+=("$pkg")
                 else
-                    yay --devel --sudoloop --useask --cleanafter --removemake --noconfirm -S "$pkg"
+                    yay --devel --sudoloop --useask --cleanafter --removemake --noconfirm -S "$pkg" || failed_packages+=("$pkg")
                 fi
             fi
         fi
@@ -233,6 +235,19 @@ list_group_packages() {
 }
 
 process_choice() {
+    local selected=" "
+    for choice in "$@"; do
+        if [[ ! "$choice" =~ ^[1-9][0-9]*$ ]] || (( choice > ${#groups_list[@]} )); then
+            echo "Invalid group '$choice'!"
+            exit 1
+        fi
+        selected+="${groups_list[choice - 1]} "
+    done
+    if [[ "$selected" == *" nvidia_legacy "* && "$selected" == *" nvidia_modern "* ]]; then
+        echo "nvidia_legacy and nvidia_modern conflict, pick one!"
+        exit 1
+    fi
+
     for choice in "$@"; do
         list_group_packages "$choice"
     done
@@ -260,5 +275,13 @@ display_choices
 read -p "Enter the numbers of the groups you want to install, seperated by spaces: " -r -a input; echo
 
 process_choice "${input[@]}"
+
+if (( ${#failed_packages[@]} > 0 )); then
+    echo "Failed to install: ${failed_packages[*]}"
+    read -p "Continue setup anyway? [y/N]: " -n 1 -r; echo
+    if [[ ! "$REPLY" =~ ^[Yy]$ ]]; then
+        exit 1
+    fi
+fi
 
 echo "Installation complete."
