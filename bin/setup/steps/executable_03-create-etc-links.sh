@@ -1,69 +1,79 @@
 #!/bin/bash
 
-echo "Linking /etc files"
-SRC="$HOME/bin/setup/etc"
-DEST_BASE="/etc"
+echo "Copying /etc files"
+SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+failed=false
 
-create_dir() {
-    local dir="$DEST_BASE/$(dirname "$1")"
-    if [ ! -d "$dir" ]; then
-        echo "Creating directory: $dir"
-        sudo mkdir -p "$dir"
+copy_file() {
+    local src="$1"
+    local dest="$2"
+    local mode="${3:-644}"
+    if sudo test -f "$dest" && ! sudo test -L "$dest"; then
+        if sudo cmp -s "$src" "$dest"; then
+            echo "'$dest' is up to date"
+            return
+        fi
+        # Don't silently overwrite changes made on the system
+        sudo diff --color=always -u "$dest" "$src"
+        read -p "Overwrite '$dest' with the changes above? [y/N] " -n 1 -r; echo
+        if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+            echo "Skipping '$dest'"
+            return
+        fi
+    fi
+    echo "Copying file '$dest'"
+    sudo rm -f "$dest" # Replaces old symlinks
+    if ! sudo install -Dm "$mode" "$src" "$dest"; then
+        echo "Error: Failed to copy '$dest'!"
+        failed=true
     fi
 }
 
-create_symlink() {
-    local src="$SRC/$1"
-    local dest="$DEST_BASE/$1"
-    create_dir "$1"
-    echo "Creating link '$dest'"
-    sudo rm "$dest"
-    sudo ln -s "$src" "$dest"
-}
-
-copy_file() {
-    local src="$SRC/$1"
-    local dest="$DEST_BASE/$1"
-    create_dir "$1"
-    echo "Copying file '$dest'"
-    sudo rm "$dest"
-    sudo cp "$src" "$dest"
+copy_etc_file() {
+    copy_file "$SRC/etc/$1" "/etc/$1" "$2"
 }
 
 # greetd
-copy_file "pam.d/greetd"
-copy_file "greetd/config.toml"
+copy_etc_file "pam.d/greetd"
+copy_etc_file "greetd/config.toml"
 
 # Modprobe
-create_symlink "modprobe.d/nvidia.conf"
+copy_etc_file "modprobe.d/nvidia.conf"
 
 # Modules
-copy_file "modules-load.d/ntsync.conf"
+copy_etc_file "modules-load.d/ntsync.conf"
 
 # Polkit rules
-create_symlink "polkit-1/rules.d/10-power-management.rules"
+copy_etc_file "polkit-1/rules.d/10-power-management.rules"
 
 # Security
-copy_file "security/limits.conf"
+copy_etc_file "security/limits.conf"
 
 # Sysctl
-copy_file "sysctl.d/99-fs.conf"
+copy_etc_file "sysctl.d/99-fs.conf"
 
 # Systemd Services
-copy_file "systemd/system/x3d-cache-mode.service"
+copy_etc_file "systemd/system/x3d-cache-mode.service"
 
-# Sudo (cannot be linked, must be copied)
-copy_file "sudoers.d/20-insults"
+# Sudo (a broken file locks you out of sudo)
+if sudo visudo -cf "$SRC/etc/sudoers.d/20-insults"; then
+    copy_etc_file "sudoers.d/20-insults" 440
+else
+    echo "Error: sudoers.d/20-insults is invalid!"
+    failed=true
+fi
 
 # Udev rules
-create_symlink "udev/rules.d/60-ioschedulers.rules"
-create_symlink "udev/rules.d/99-8bitdo-xinput.rules"
-
-# X11 settings
-create_symlink "X11/xorg.conf.d/50-mouse.conf"
+copy_etc_file "udev/rules.d/60-ioschedulers.rules"
+copy_etc_file "udev/rules.d/99-8bitdo-xinput.rules"
 
 # Noctalia Greeter (not etc but close enough)
-sudo rm /var/lib/noctalia-greeter/greeter.toml
-sudo cp -r $HOME/bin/setup/varlib/noctalia-greeter/greeter.toml /var/lib/noctalia-greeter/greeter.toml
+if [ -d /var/lib/noctalia-greeter ]; then
+    copy_file "$SRC/varlib/noctalia-greeter/greeter.toml" "/var/lib/noctalia-greeter/greeter.toml"
+fi
+
+if "$failed"; then
+    exit 1
+fi
 
 exit 0
