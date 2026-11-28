@@ -1,5 +1,6 @@
 hl.config({
 	render = {
-		direct_scanout = 1,
+		async_commit = true,
+		direct_scanout = 0,
 	},
 })
