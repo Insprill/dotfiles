@@ -17,5 +17,11 @@ else
     fi
 fi
 
-exit 0
+# Stops nouveau from being added to the initramfs
+echo "Removing kms hook"
+if ! sudo sed -i -E '/^HOOKS=/s/ kms( |\))/\1/' /etc/mkinitcpio.conf; then
+    echo "Error: Failed to update /etc/mkinitcpio.conf"
+    exit 1
+fi
 
+exit 0
