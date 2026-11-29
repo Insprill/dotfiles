@@ -64,7 +64,6 @@ essentials=(
     "paccache-hook" # Remove cached versions of old/uninstalled packages
     "pacseek" # Util for looking up packages
     "paru" # AUR helper
-    "pavucontrol-qt" # Audio settings
     "popsicle" # USB flasher
     "qdirstat" # WizTree for Linux
     "qt6ct" # QT6 theming

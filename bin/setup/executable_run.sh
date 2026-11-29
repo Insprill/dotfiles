@@ -9,7 +9,6 @@ fi
 
 steps=(
     01-install-packages
-    02-remove-packages
     03-create-etc-links
     07-install-icon-theme
     08-rebuild-bat-cache
