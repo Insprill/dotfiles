@@ -93,7 +93,7 @@ essentials=(
     "zoxide" # cd on crack
     "7zip" # 7z
 )
-amdgpu=( # Drivers are installed by chwd
+amdgpu=( # Installed automatically if detected. Drivers are installed by chwd
     "amdtop" # GPU resource monitor
     "rocm-smi-lib" # Let btop access GPU info
 )
@@ -127,10 +127,10 @@ gaming=(
     "xone-dkms" # Wired/dongle xbox controller support
     "xpadneo-dkms" # Wireles xbox controller support
 )
-intelgpu=( # Drivers are installed by chwd
+intelgpu=( # Installed automatically if detected. Drivers are installed by chwd
     "intel-gpu-tools"
 )
-nvidia=( # Drivers are installed by chwd
+nvidia=( # Installed automatically if detected. Drivers are installed by chwd
     "nvitop" # GPU resource monitor
 )
 ime=(
@@ -152,11 +152,8 @@ insprill=( # Stuff I use that I doubt anyone else cares about
 
 groups_list=(
     essentials
-    amdgpu
     development
     gaming
-    intelgpu
-    nvidia
     ime
     insprill
 )
@@ -203,26 +200,39 @@ display_choices() {
     done
 }
 
+detect_gpu_groups() {
+    local device
+    for device in /sys/bus/pci/devices/*; do
+        [[ $(< "$device/class") == 0x03* ]] || continue # Display controllers
+        case $(< "$device/vendor") in
+            0x1002) echo "amdgpu" ;;
+            0x8086) echo "intelgpu" ;;
+            0x10de) echo "nvidia" ;;
+        esac
+    done | sort -u
+}
+
 list_group_packages() {
-    local group_idx=$(( $1 - 1 ))
-    local group_name=${groups_list[$group_idx]}
-    local -n group_ref=$group_name
-    echo "Packages in $group_name:"
+    local -n group_ref=$1
+    echo "Packages in $1:"
     for pkg in "${group_ref[@]}"; do
         echo "  - $pkg"
     done
 }
 
 process_choice() {
+    local groups=()
     for choice in "$@"; do
         if [[ ! "$choice" =~ ^[1-9][0-9]*$ ]] || (( choice > ${#groups_list[@]} )); then
             echo "Invalid group '$choice'!"
             exit 1
         fi
+        groups+=("${groups_list[choice - 1]}")
     done
+    mapfile -t -O "${#groups[@]}" groups < <(detect_gpu_groups)
 
-    for choice in "$@"; do
-        list_group_packages "$choice"
+    for group in "${groups[@]}"; do
+        list_group_packages "$group"
     done
 
     read -p "Proceed with installation? [y/N]: " -n 1 -r; echo
@@ -232,11 +242,9 @@ process_choice() {
             sudo pacman -Syu --needed yay --noconfirm # Updates system & ensures yay is installed
             yay -Syu
         fi
-        for choice in "$@"; do
-            local group_idx=$(( choice - 1 ))
-            local group_name=${groups_list[$group_idx]}
-            local -n group_ref=$group_name
-            echo "Installing $group_name..."
+        for group in "${groups[@]}"; do
+            local -n group_ref=$group
+            echo "Installing $group..."
             install_packages "${group_ref[@]}"
         done
     else
