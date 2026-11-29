@@ -13,7 +13,6 @@ enable_service() {
 
 sudo systemctl daemon-reload # Pick up services copied to /etc
 
-enable_service "bluetooth.service"
 enable_service "x3d-cache-mode.service"
 
 if getent group docker >/dev/null && ! id -nG "$USER" | grep -qw docker; then

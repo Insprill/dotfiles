@@ -17,11 +17,13 @@ else
     fi
 fi
 
-# Stops nouveau from being added to the initramfs
-echo "Removing kms hook"
-if ! sudo sed -i -E '/^HOOKS=/s/ kms( |\))/\1/' /etc/mkinitcpio.conf; then
-    echo "Error: Failed to update /etc/mkinitcpio.conf"
-    exit 1
+# Stops nouveau from being added to the initramfs. chwd already does this when it installed the Nvidia drivers.
+if [ ! -f /etc/mkinitcpio.conf.d/10-chwd-kms.conf ]; then
+    echo "Removing kms hook"
+    if ! sudo sed -i -E '/^HOOKS=/s/ kms( |\))/\1/' /etc/mkinitcpio.conf; then
+        echo "Error: Failed to update /etc/mkinitcpio.conf"
+        exit 1
+    fi
 fi
 
 exit 0
