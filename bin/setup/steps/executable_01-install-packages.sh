@@ -93,15 +93,9 @@ essentials=(
     "zoxide" # cd on crack
     "7zip" # 7z
 )
-amdgpu=( # https://wiki.archlinux.org/title/AMDGPU
+amdgpu=( # Drivers are installed by chwd
     "amdtop" # GPU resource monitor
-    "mesa"
-    "lib32-mesa"
-    "mesa-utils"
-    "opencl-mesa"
     "rocm-smi-lib" # Let btop access GPU info
-    "vulkan-radeon"
-    "lib32-vulkan-radeon"
 )
 development=(
     "docker"
@@ -133,32 +127,10 @@ gaming=(
     "xone-dkms" # Wired/dongle xbox controller support
     "xpadneo-dkms" # Wireles xbox controller support
 )
-intelgpu=(
-    "mesa"
-    "lib32-mesa"
-    "mesa-utils"
-    "opencl-mesa"
-    "vulkan-intel"
-    "lib32-vulkan-intel"
+intelgpu=( # Drivers are installed by chwd
     "intel-gpu-tools"
-    "intel-media-driver" # VA-API
 )
-nvidia_modern=( # https://wiki.archlinux.org/title/NVIDIA
-    "nvidia-open-dkms"
-    "nvidia-utils"
-    "lib32-nvidia-utils"
-    "opencl-nvidia"
-    "lib32-opencl-nvidia"
-    "libva-nvidia-driver" # VA-API
-    "nvitop" # GPU resource monitor
-)
-nvidia_legacy=( # https://wiki.archlinux.org/title/NVIDIA
-    "nvidia-580xx-dkms"
-    "nvidia-580xx-utils"
-    "lib32-nvidia-580xx-utils"
-    "opencl-nvidia-580xx"
-    "lib32-opencl-nvidia-580xx"
-    "libva-nvidia-driver" # VA-API
+nvidia=( # Drivers are installed by chwd
     "nvitop" # GPU resource monitor
 )
 ime=(
@@ -184,8 +156,7 @@ groups_list=(
     development
     gaming
     intelgpu
-    nvidia_legacy
-    nvidia_modern
+    nvidia
     ime
     insprill
 )
@@ -243,18 +214,12 @@ list_group_packages() {
 }
 
 process_choice() {
-    local selected=" "
     for choice in "$@"; do
         if [[ ! "$choice" =~ ^[1-9][0-9]*$ ]] || (( choice > ${#groups_list[@]} )); then
             echo "Invalid group '$choice'!"
             exit 1
         fi
-        selected+="${groups_list[choice - 1]} "
     done
-    if [[ "$selected" == *" nvidia_legacy "* && "$selected" == *" nvidia_modern "* ]]; then
-        echo "nvidia_legacy and nvidia_modern conflict, pick one!"
-        exit 1
-    fi
 
     for choice in "$@"; do
         list_group_packages "$choice"
