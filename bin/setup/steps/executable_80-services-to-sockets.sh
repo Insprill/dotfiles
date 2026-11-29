@@ -8,12 +8,11 @@ convert_to_socket() {
 
     if systemctl list-unit-files "$socket_name" &>/dev/null; then
         if systemctl is-enabled "$service_name" &>/dev/null; then
-            sudo systemctl disable "$service_name"
+            sudo systemctl disable --now "$service_name"
             echo "$service_name service disabled."
         fi
 
-        sudo systemctl enable "$socket_name"
-        sudo systemctl start "$socket_name"
+        sudo systemctl enable --now "$socket_name"
         echo "$socket_name socket enabled and started."
     else
         echo "$socket_name does not exist. No action taken."
