@@ -16,7 +16,6 @@ steps=(
     10-set-shell
     11-install-hyprland-plugins
     12-install-rust-toolchains
-    13-install-git-lfs
     14-disable-ufw
     16-delete-unnecessary-folders
     17-apply-gtk-theme
