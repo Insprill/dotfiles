@@ -40,9 +40,6 @@ copy_etc_file "greetd/config.toml"
 # Modprobe
 copy_etc_file "modprobe.d/nvidia.conf"
 
-# Modules
-copy_etc_file "modules-load.d/ntsync.conf"
-
 # Polkit rules
 copy_etc_file "polkit-1/rules.d/10-power-management.rules"
 
