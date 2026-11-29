@@ -27,7 +27,6 @@ steps=(
     81-enable-services
     90-adjust-sys-clock
     97-update-limine
-    98-rebuild-initramfs
     99-reboot
 )
 
