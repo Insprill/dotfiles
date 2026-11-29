@@ -44,7 +44,7 @@ copy_etc_file "modprobe.d/nvidia.conf"
 copy_etc_file "polkit-1/rules.d/10-power-management.rules"
 
 # Security
-copy_etc_file "security/limits.conf"
+copy_etc_file "security/limits.d/99-filelimits.conf"
 
 # Sysctl
 copy_etc_file "sysctl.d/99-fs.conf"
