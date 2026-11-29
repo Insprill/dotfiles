@@ -10,3 +10,6 @@ hl.env("PROTON_FSR4_UPGRADE", "1")
 -- https://github.com/Korthos-Software/low_latency_layer
 hl.env("LOW_LATENCY_LAYER", "1")
 hl.env("LOW_LATENCY_LAYER_REFLEX", "1")
+
+-- Use PipeWire directly instead of PipeWire-Pulse in Proton GE.
+hl.env("PROTON_ENABLE_PIPEWIRE", 1)
