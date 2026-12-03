@@ -122,7 +122,6 @@ gaming=(
     "steam" # Good guy Valve
     "protontricks"
     "protonup-qt" # GUI for managing Proton versions
-    "vulkan-low-latency-layer" # Reduce latency of games (even more than windows!)
     "xone-dkms" # Wired/dongle xbox controller support
     "xpadneo-dkms" # Wireles xbox controller support
 )
